@@ -3,7 +3,7 @@ var bally = 300;
 var ballSize = 80;
 var score =0;
 var gameState= "Title";
-var img;
+var img, img2, img3, img4, img5, img6;
 
 function preload() {
 // preload() runs once, it may make you wait
@@ -15,11 +15,11 @@ function preload() {
         img4 = loadImage('https://bookittie.github.io/game/back.jpg');
         img5 = loadImage('https://bookittie.github.io/game/umb.png');
         img6 = loadImage('https://bookittie.github.io/game/leaf.png');
- //   img = loadImage('https://bookittie.github.io/game/sylv.png');
+
 }
 
 function setup() {
-  createCanvas(600, 600);
+  createCanvas(300, 600);
   textAlign(CENTER);
   textSize(20);
 } // end setup
@@ -51,10 +51,7 @@ function draw() {
 function titleScreen(){
   text("Eevee evolve, help each Eevee evolve into the next evolution", width/2, height-20);
   var distToBall= dist(ballx, bally, mouseX, mouseY);
-  if (distToBall<ballSize/2){
-    ballx=random(width);
-    bally=random(height);
-    score=score+1;
+  if (distToBall >5){//error line
 // call level 2
  // fill(random(255));
  gameState= "L1";
@@ -71,17 +68,12 @@ function titleScreen(){
 function levelOne(){
   text("Level 1", width/2, height-20);
   var distToBall= dist(ballx, bally, mouseX, mouseY);
-  if (distToBall<ballSize/2){
+  if (distToBall >5){// error
 // call level 2
  // fill(random(255));
-     ballx=random(width);
-    bally=random(height);
-    score=score+1;
-  }
- if (score>10){   
  gameState= "L2";
- }
-
+  }
+  
 
   line(ballx, bally, mouseX, mouseY);
   image(img, ballx-ballSize/2, bally-ballSize/2, ballSize, ballSize);
@@ -93,19 +85,11 @@ function levelTwo(){
   background(img4);
   text("Level 2", width/2, height-20);
   var distToBall= dist(ballx, bally, mouseX, mouseY);
-  if (distToBall<ballSize/2){
+  if (distToBall >10){
 // lvel 3
-    ballx=random(width);
-    bally=random(height);
-    score=score+1;
-  }
-   if (score>19) {
-     
    gameState = "L3";
-   
-   }
 
-  
+  }
   
 //  line(ballx, bally, mouseX, mouseY);
 image(img5, ballx-ballSize/2, bally-ballSize/2, ballSize, ballSize);
@@ -116,17 +100,13 @@ function levelThree(){
     background(img4);
   text("Level 3", width/2, height-20);
   var distToBall= dist(ballx, bally, mouseX, mouseY);
-  if (distToBall<ballSize/2){
+  if (distToBall >49){
 // level 4
-    ballx=random(width);
-    bally=random(height);
-  score=score+1;
+   gameState = "win";
    
 
   }
-  if (score >29){
-   gameState = "win";
-  }
+  
 //  line(ballx, bally, mouseX, mouseY);
 //  ellipse(ballx, bally, ballSize, ballSize);
   image(img6, ballx-ballSize/2, bally-ballSize/2, ballSize, ballSize);
@@ -135,7 +115,7 @@ function levelThree(){
 } // end level three
 
 function winGame(){
-background(img2);
+background(img4);
   
     text(("You are a winner!! All the Eevees evolved! THank you!"), width/2, 60);
     
